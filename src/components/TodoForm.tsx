@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { ChangeEvent, useState } from "react";
 
 interface TodoFormProps {
     onAddTask(task: string): void;
@@ -13,7 +13,9 @@ export default function TodoForm({ onAddTask }: TodoFormProps) {
             <input
                 type="text"
                 value={task}
-                onChange={(e) => setTask(e.target.value)}
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                    setTask(e.target.value)
+                }
                 placeholder="Enter your task..."
                 className="flex-1 rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500" />
 
